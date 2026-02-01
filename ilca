@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Valentýn 💘</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffb9c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 75vw;
+    height: 75vh;
+    background: white;
+    padding: 30px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: height 0.5s ease;
+    overflow: hidden;
+}
+
+.container.expanded {
+    height: 95vh;
+}
+
+.top-image {
+    max-width: 220px;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+}
+
+h2 {
+    display: none;
+}
+
+.buttons {
+    margin-top: 30px;
+    width: 100%;
+    height: 160px;
+    position: relative;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #e63946;
+    color: white;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-120%, -50%); /* vlevo od středu */
+    z-index: 2;
+}
+
+.no {
+    background: #ccc;
+    color: black;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(20%, -50%); /* vpravo od středu */
+}
+
+.gif {
+    margin-top: 25px;
+    max-width: 320px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+    <img
+        src="https://images.vexels.com/media/users/3/279071/isolated/lists/2a983e2e46c16caa424939091e264f98-valentines-flat-dog-balloon.png"
+        class="top-image"
+        alt="Valentýnský pejsek"
+    >
+
+    <h1>Ilčo, budeš mým Valentýnem?</h1>
+    <h2 id="happyText">Yaaay 🥳</h2>
+
+    <div class="buttons" id="buttons">
+        <button class="yes" id="yesBtn" onclick="yesClick()">ANO</button>
+        <button class="no" id="noBtn">NE</button>
+    </div>
+
+    <img
+        src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExd252bjViamJkZXltZ29ieG9pZHU1ODFpZmZkeGUwc3lkcXdubnViYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/75ZaxapnyMp2w/giphy.gif"
+        class="gif"
+        id="gif"
+        alt="Mind blown gif"
+    >
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const buttons = document.getElementById("buttons");
+const container = document.getElementById("container");
+const happyText = document.getElementById("happyText");
+const gif = document.getElementById("gif");
+
+function overlaps(x, y, w, h, rect) {
+    return !(
+        x + w < rect.left ||
+        x > rect.right ||
+        y + h < rect.top ||
+        y > rect.bottom
+    );
+}
+
+noBtn.addEventListener("mouseenter", () => {
+    const area = buttons.getBoundingClientRect();
+    const yes = yesBtn.getBoundingClientRect();
+
+    const w = noBtn.offsetWidth;
+    const h = noBtn.offsetHeight;
+
+    let x, y;
+    let tries = 0;
+
+    do {
+        x = Math.random() * (buttons.clientWidth - w);
+        y = Math.random() * (buttons.clientHeight - h);
+        tries++;
+    } while (
+        overlaps(
+            area.left + x,
+            area.top + y,
+            w,
+            h,
+            yes
+        ) && tries < 50
+    );
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function yesClick() {
+    container.classList.add("expanded");
+    happyText.style.display = "block";
+    gif.style.display = "block";
+    buttons.style.display = "none"; // ⬅️ obě tlačítka zmizí
+}
+</script>
+
+</body>
+</html>
